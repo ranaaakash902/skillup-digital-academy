@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact SearchPulse Analytics support for technical SEO platform questions, CSV import help, or general inquiries.">
+  <title>Contact Us — SearchPulse Analytics</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="contact">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+        <span>SearchPulse<span class="brand-sub">GSC SEO Platform</span></span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="inspector.html">URL &amp; Tech Lab</a></li>
+          <li><a href="optimizer.html">Optimizer &amp; Reports</a></li>
+          <li><a href="guides.html">SEO Guides</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-open-csv-modal>Import CSV</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="performance.html">Search &amp; Page Performance</a></li>
+      <li><a href="inspector.html">URL Inspection &amp; Tech Lab</a></li>
+      <li><a href="optimizer.html">SEO Optimizer &amp; Reports</a></li>
+      <li><a href="guides.html">SEO Guides</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms &amp; Conditions</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Contact &amp; Support</span>
+        <h1>Get in Touch with SearchPulse Analytics</h1>
+        <p class="lead">Questions about importing Google Search Console exports, interpreting SEO diagnostics, or reporting a platform issue? Send us a message below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-sidebar">
+          <div class="card">
+            <h2 class="card-title mb-1">Send Us a Message</h2>
+            <p class="card-subtitle mb-2">All fields marked with * are required. We typically reply within 1 business day.</p>
+
+            <div id="contactSuccessBox" class="callout success" style="display:none;margin-bottom:1.25rem"></div>
+
+            <form id="contactForm" novalidate>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="cName">Full Name *</label>
+                  <input type="text" id="cName" class="input" placeholder="e.g., Aakash Patel" required>
+                  <span class="form-error" id="errName"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cEmail">Email Address *</label>
+                  <input type="email" id="cEmail" class="input" placeholder="you@domain.com" required>
+                  <span class="form-error" id="errEmail"></span>
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="cTopic">Inquiry Topic *</label>
+                  <select id="cTopic" class="select">
+                    <option value="General Support">General Platform Support</option>
+                    <option value="CSV Import Help">GSC CSV Import Assistance</option>
+                    <option value="SEO Audit Question">SEO Audit &amp; Metrics Question</option>
+                    <option value="Privacy Request">Privacy &amp; Data Request</option>
+                    <option value="Partnership">Partnership / Feedback</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cWebsite">Website URL (Optional)</label>
+                  <input type="url" id="cWebsite" class="input" placeholder="https://yourwebsite.com">
+                  <span class="form-error" id="errWebsite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cMessage">Message *</label>
+                <textarea id="cMessage" class="textarea" rows="5" placeholder="Describe how we can help..." required></textarea>
+                <span class="form-error" id="errMessage"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="text-sm" style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer">
+                  <input type="checkbox" id="cConsent" style="margin-top:0.25rem">
+                  <span>I have read the <a href="privacy.html">Privacy Policy</a> and agree to allow SearchPulse Analytics to process my inquiry details to respond.</span>
+                </label>
+                <span class="form-error" id="errConsent"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="card mb-2">
+              <h2 class="card-title mb-1">Direct Contact Information</h2>
+              <p class="text-sm text-muted">Reach our support, privacy, or technical documentation desks directly:</p>
+              <div style="display:flex;flex-direction:column;gap:0.85rem;margin-top:1rem">
+                <div>
+                  <div class="text-xs text-muted fw-bold">GENERAL SUPPORT EMAIL</div>
+                  <a href="mailto:support@searchpulseanalytics.com" class="fw-bold">support@searchpulseanalytics.com</a>
+                </div>
+                <div>
+                  <div class="text-xs text-muted fw-bold">PRIVACY &amp; COMPLIANCE</div>
+                  <a href="mailto:privacy@searchpulseanalytics.com" class="fw-bold">privacy@searchpulseanalytics.com</a>
+                </div>
+                <div>
+                  <div class="text-xs text-muted fw-bold">PHONE SUPPORT (MON–FRI)</div>
+                  <span class="fw-bold">+91 79 4000 8420</span>
+                </div>
+                <div>
+                  <div class="text-xs text-muted fw-bold">OFFICE ADDRESS</div>
+                  <span class="text-sm text-secondary">402 Tech Park, SG Highway, Ahmedabad, Gujarat 380054, India</span>
+                </div>
+                <div>
+                  <div class="text-xs text-muted fw-bold">SUPPORT HOURS</div>
+                  <span class="text-sm text-secondary">Monday – Friday, 9:30 AM – 6:30 PM IST (UTC+5:30)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-1">Frequently Asked Questions</h2>
+              <div class="accordion-item open">
+                <button type="button" class="accordion-trigger" aria-expanded="true">
+                  <span>Is my Google Search Console CSV uploaded to a server?</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-content">
+                  No. CSV parsing and SEO metrics analysis execute locally inside your web browser using JavaScript and local storage.
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span>How do I export CSV files from Google Search Console?</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-content">
+                  In Google Search Console, open <strong>Search results</strong>, click <strong>Export</strong> in the top right, choose <strong>CSV</strong>, and upload <code>Queries.csv</code> or <code>Pages.csv</code> via the <strong>Import CSV</strong> button here.
+                </div>
+              </div>
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <span>Can I use this platform on mobile and tablet devices?</span>
+                  <span>+</span>
+                </button>
+                <div class="accordion-content">
+                  Yes. Every dashboard chart, data table, SERP preview, and technical SEO tool adapts cleanly across mobile, tablet, and desktop screens.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+            <span>SearchPulse Analytics</span>
+          </a>
+          <p class="text-sm text-muted mt-1">Google Search Console Data Analysis and Optimization Platform helping site owners improve organic visibility and technical SEO health.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Platform Tools</div>
+          <ul class="footer-links">
+            <li><a href="index.html">SEO Dashboard</a></li>
+            <li><a href="performance.html">Search Performance</a></li>
+            <li><a href="inspector.html">URL &amp; Crawl Inspector</a></li>
+            <li><a href="optimizer.html">SEO Optimizer &amp; Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Resources</div>
+          <ul class="footer-links">
+            <li><a href="guides.html">SEO Knowledge Base</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Legal &amp; Trust</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SearchPulse Analytics. All rights reserved.</span>
+        <span>Built for portable, privacy-first Google Search Console analysis.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
