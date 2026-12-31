@@ -1,12 +1,318 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=./aakash/index.html">
-<title>SearchPulse Analytics</title>
+<meta name="google-site-verification" content="now5lmFJgPe-Ef2sYdj2VJRwB6E_7954Dsnz_odTR2A" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SearchPulse Analytics is a Google Search Console Data Analysis and Optimization Platform to monitor clicks, impressions, CTR, URL indexing, mobile usability, and technical SEO.">
+  <title>SearchPulse Analytics — Google Search Console Data Analysis &amp; Optimization Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-<p>Opening website...</p>
-<a href="./aakash/index.html">Open Website</a>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </span>
+        <span>SearchPulse<span class="brand-sub">GSC SEO Platform</span></span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Dashboard</a></li>
+          <li><a href="performance.html">Performance</a></li>
+          <li><a href="inspector.html">URL &amp; Tech Lab</a></li>
+          <li><a href="optimizer.html">Optimizer &amp; Reports</a></li>
+          <li><a href="guides.html">SEO Guides</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-open-csv-modal>Import CSV</button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <ul class="mobile-nav-list">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="performance.html">Search &amp; Page Performance</a></li>
+      <li><a href="inspector.html">URL Inspection &amp; Tech Lab</a></li>
+      <li><a href="optimizer.html">SEO Optimizer &amp; Reports</a></li>
+      <li><a href="guides.html">SEO Guides</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms &amp; Conditions</a></li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Google Search Console Optimization Suite</span>
+          <h1>Turn Search Console Data into Measurable Organic Growth</h1>
+          <p class="lead">SearchPulse Analytics centralizes search traffic monitoring, keyword and page performance diagnostics, URL index inspection, mobile usability checks, and actionable CTR optimization in one fast, privacy-first workspace.</p>
+          <div class="hero-actions">
+            <a href="#live-dashboard" class="btn btn-primary">Explore Live Dashboard</a>
+            <button type="button" class="btn btn-secondary" data-open-csv-modal>Analyze Your GSC CSV</button>
+            <a href="optimizer.html" class="btn btn-ghost">Open SEO Optimizer &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="margin-bottom:0.75rem">
+            <div>
+              <h2 class="card-title">Why Teams Use SearchPulse</h2>
+              <p class="card-subtitle">Built around real Google Search Console workflows</p>
+            </div>
+            <span class="badge badge-success">8 Core Modules</span>
+          </div>
+          <ul style="margin:0;padding-left:1.2rem;color:var(--text-secondary)" class="text-sm">
+            <li>Spot <strong>high-impression, low-CTR</strong> pages ranking in positions 4–12.</li>
+            <li>Diagnose <strong>Crawled - currently not indexed</strong> &amp; canonical conflicts.</li>
+            <li>Test <strong>Title &amp; Meta pixel width</strong> with live desktop/mobile SERP previews.</li>
+            <li>Verify <strong>mobile responsiveness</strong>, robots.txt rules, and Core Web Vitals.</li>
+            <li>Export <strong>client-ready SEO reports</strong> in HTML, JSON, CSV, or Print/PDF.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="live-dashboard">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="dashPropSelect" class="form-label" style="margin:0">Active Property:</label>
+            <select id="dashPropSelect" class="select select-sm" data-property-select></select>
+            <span class="badge badge-neutral" id="dashPropCategory">Loading...</span>
+          </div>
+          <div class="toolbar-group">
+            <div class="segmented" role="group" aria-label="Date range">
+              <button type="button" data-range-btn="7">7D</button>
+              <button type="button" class="active" data-range-btn="28">28D</button>
+              <button type="button" data-range-btn="90">90D</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="dashExportBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-4 mb-2">
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Clicks</span><span class="badge badge-success" id="kpiClicksDelta">+14.8%</span></div>
+            <div class="kpi-value" id="kpiClicks">0</div>
+            <div class="kpi-foot"><span>Organic search visits</span><a href="performance.html">Details &rarr;</a></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Total Impressions</span><span class="badge badge-primary" id="kpiImprDelta">+22.1%</span></div>
+            <div class="kpi-value" id="kpiImpressions">0</div>
+            <div class="kpi-foot"><span>Google SERP appearances</span><a href="performance.html">Queries &rarr;</a></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Average CTR</span><span class="badge badge-warning" id="kpiCtrDelta">-0.3%</span></div>
+            <div class="kpi-value" id="kpiCtr">0%</div>
+            <div class="kpi-foot"><span>Click-through efficiency</span><a href="optimizer.html">Boost CTR &rarr;</a></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span class="kpi-label">Average Position</span><span class="badge badge-success" id="kpiPosDelta">+1.4 pos</span></div>
+            <div class="kpi-value" id="kpiPosition">#0</div>
+            <div class="kpi-foot"><span>Mean search rank</span><a href="inspector.html">Inspect &rarr;</a></div>
+          </div>
+        </div>
+
+        <div class="grid grid-sidebar mb-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Search Performance Trend</h2>
+                <p class="card-subtitle">Hover over data points to inspect daily metrics</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Chart metrics">
+                <button type="button" class="active" data-chart-mode="clicks_impr">Clicks &amp; Impressions</button>
+                <button type="button" data-chart-mode="rates">CTR &amp; Position</button>
+              </div>
+            </div>
+            <div id="dashPerfChart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Site Indexing &amp; SEO Health</h2>
+                <p class="card-subtitle">Coverage status across discovered URLs</p>
+              </div>
+              <a href="inspector.html" class="btn btn-ghost btn-sm">Crawl Lab &rarr;</a>
+            </div>
+            <div id="dashHealthDonut"></div>
+            <div class="callout mt-2" style="margin-bottom:0">
+              <strong class="text-sm">Tip:</strong> <span class="text-sm">Resolve <em>Crawled - currently not indexed</em> and duplicate canonicals first before requesting recrawls.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top Performing Search Queries</h2>
+                <p class="card-subtitle">Highest traffic keywords in the selected property</p>
+              </div>
+              <a href="performance.html" class="btn btn-secondary btn-sm">View All Queries</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Query</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Pos</th></tr>
+                </thead>
+                <tbody id="dashTopQueries"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Priority Optimization Suggestions</h2>
+                <p class="card-subtitle">Pages with the highest untapped organic click potential</p>
+              </div>
+              <a href="optimizer.html" class="btn btn-secondary btn-sm">Open Optimizer</a>
+            </div>
+            <div id="dashQuickWins"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+      <div class="container">
+        <div class="flex-between mb-2">
+          <div>
+            <h2>Complete 8-Module Optimization Toolkit</h2>
+            <p class="text-muted">Every feature needed to monitor Google Search visibility, diagnose crawl blockers, and ship on-page improvements.</p>
+          </div>
+          <a href="guides.html" class="btn btn-secondary">Read SEO Playbooks</a>
+        </div>
+        <div class="grid grid-4">
+          <div class="card feature-card">
+            <div>
+              <div class="feature-icon mb-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+              <h3>Search Performance</h3>
+              <p class="text-sm text-muted">Analyze clicks, impressions, CTR, keyword intent, device splits, and country performance with sortable tables.</p>
+            </div>
+            <a href="performance.html" class="btn btn-ghost btn-sm" style="justify-content:flex-start;padding-left:0">Open Performance &rarr;</a>
+          </div>
+          <div class="card feature-card">
+            <div>
+              <div class="feature-icon mb-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></div>
+              <h3>URL Inspection Tool</h3>
+              <p class="text-sm text-muted">Check indexing status, canonical tags, sitemap presence, HTTPS hygiene, and technical fix recommendations.</p>
+            </div>
+            <a href="inspector.html" class="btn btn-ghost btn-sm" style="justify-content:flex-start;padding-left:0">Inspect URLs &rarr;</a>
+          </div>
+          <div class="card feature-card">
+            <div>
+              <div class="feature-icon mb-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+              <h3>CTR &amp; On-Page SEO</h3>
+              <p class="text-sm text-muted">Live Google SERP preview, pixel-width meters, keyword density scoring, and automated title/meta rewrites.</p>
+            </div>
+            <a href="optimizer.html" class="btn btn-ghost btn-sm" style="justify-content:flex-start;padding-left:0">Optimize Pages &rarr;</a>
+          </div>
+          <div class="card feature-card">
+            <div>
+              <div class="feature-icon mb-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+              <h3>Mobile &amp; Crawl Lab</h3>
+              <p class="text-sm text-muted">Test responsive viewports, audit HTML for mobile usability errors, validate robots.txt rules, and export SEO reports.</p>
+            </div>
+            <a href="inspector.html#mobile-lab" class="btn btn-ghost btn-sm" style="justify-content:flex-start;padding-left:0">Run Mobile Check &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2">
+          <div class="prose">
+            <h2>Understanding Google Search Console Optimization</h2>
+            <p>Many websites publish dozens of pages without ever measuring how Googlebot discovers, renders, and ranks them. Raw traffic numbers alone rarely reveal why a page stalls on page two or why thousands of impressions produce only a handful of clicks.</p>
+            <p>SearchPulse bridges the gap between raw search telemetry and practical technical execution. By pairing <strong>impression-to-CTR ratio analysis</strong> with <strong>index coverage</strong> and <strong>Core Web Vitals diagnostics</strong>, site owners can prioritize high-ROI fixes first.</p>
+            <ul>
+              <li><strong>CTR Benchmarks by Rank:</strong> Position #1 averages 25%–32% CTR, whereas positions #6–#10 typically earn 2%–5%. Pages falling below half their position benchmark are prime metadata rewrite candidates.</li>
+              <li><strong>Crawl Budget Hygiene:</strong> Blocking parameter loops in <code>robots.txt</code> and consolidating thin archives ensures Googlebot spends crawl capacity on revenue and pillar pages.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Quick SEO Decision Matrix</h3>
+            <p class="text-sm text-muted">Use this framework to decide your next action from Search Console metrics:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Symptom Observed</th><th>Likely Root Cause</th><th>Recommended Tool</th></tr></thead>
+                <tbody>
+                  <tr><td>High Impressions, Low CTR</td><td>Weak title/meta or missing rich intent</td><td><a href="optimizer.html">CTR Optimizer</a></td></tr>
+                  <tr><td>Crawled, Not Indexed</td><td>Thin/duplicate content or low internal links</td><td><a href="inspector.html">URL Inspector</a></td></tr>
+                  <tr><td>Mobile Rank Drop</td><td>High CLS, slow LCP, or viewport overflow</td><td><a href="inspector.html#mobile-lab">Mobile Analyzer</a></td></tr>
+                  <tr><td>Position 5–10 Plateau</td><td>Missing H2 depth or weak entity coverage</td><td><a href="optimizer.html#onpage">On-Page Checker</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <span>SearchPulse Analytics</span>
+          </a>
+          <p class="text-sm text-muted mt-1">Google Search Console Data Analysis and Optimization Platform helping site owners improve organic visibility, technical SEO health, and click-through performance.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Platform Tools</div>
+          <ul class="footer-links">
+            <li><a href="index.html">SEO Dashboard</a></li>
+            <li><a href="performance.html">Search Performance</a></li>
+            <li><a href="inspector.html">URL &amp; Crawl Inspector</a></li>
+            <li><a href="optimizer.html">SEO Optimizer &amp; Reports</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Resources</div>
+          <ul class="footer-links">
+            <li><a href="guides.html">SEO Knowledge Base</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Legal &amp; Trust</div>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 SearchPulse Analytics. All rights reserved.</span>
+        <span>Built for portable, privacy-first Google Search Console analysis.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tools.js"></script>
 </body>
 </html>
